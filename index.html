@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Do You Love Me? ❤️</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  min-height:100vh; background:linear-gradient(135deg,#1b0712,#5c1838,#260c24);
+  display:flex; justify-content:center; align-items:center;
+  font-family:'Segoe UI',sans-serif; overflow:hidden;
+}
+.card {
+  width:90%; max-width:420px; padding:45px 25px;
+  background:rgba(255,255,255,.09); border:1px solid rgba(255,255,255,.2);
+  border-radius:25px; backdrop-filter:blur(15px); text-align:center;
+  box-shadow:0 15px 50px #0006;
+}
+.heart { font-size:65px; animation:pulse 1s infinite; }
+@keyframes pulse { 50% { transform:scale(1.2); } }
+h1 { color:#ff9fbd; margin:15px 0; font-size:28px; }
+p { color:#ffe6ef; font-size:15px; line-height:1.6; }
+.buttons { display:flex; justify-content:center; align-items:center; gap:15px; margin-top:35px; min-height:55px; }
+button { padding:13px 22px; border:0; border-radius:30px; font-size:14px; font-weight:bold; cursor:pointer; transition:.25s; }
+#yesBtn { background:linear-gradient(135deg,#ff4f87,#ff8eb0); color:white; box-shadow:0 5px 20px #ff4f8755; }
+#yesBtn:hover { transform:scale(1.1); box-shadow:0 5px 25px #ff4f87; }
+#noBtn { background:#eee; color:#333; position:relative; z-index:10; }
+#message { display:none; margin-top:25px; color:#ffb6cc; font-size:20px; font-weight:bold; animation:appear .6s ease; }
+@keyframes appear { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="heart">❤️</div>
+  <h1>One Question...</h1>
+  <p>Do you still give me a chance if i ask you again?</p>
+  <div class="buttons">
+    <button id="yesBtn" onclick="love()">YESSS</button>
+    <button id="noBtn">HINDI</button>
+  </div>
+  <div id="message">YEHEYYY! <br></div>
+</div>
+<script>
+const noBtn = document.getElementById("noBtn");
+function escapeButton() {
+  const padding = 15;
+  const maxX = Math.max(padding, window.innerWidth - noBtn.offsetWidth - padding);
+  const maxY = Math.max(padding, window.innerHeight - noBtn.offsetHeight - padding);
+  noBtn.style.position = "fixed";
+  noBtn.style.left = (padding + Math.random() * (maxX - padding)) + "px";
+  noBtn.style.top = (padding + Math.random() * (maxY - padding)) + "px";
+}
+noBtn.addEventListener("mouseover", escapeButton);
+noBtn.addEventListener("touchstart", e => { e.preventDefault(); escapeButton(); }, {passive:false});
+noBtn.addEventListener("click", escapeButton);
+function love() {
+  document.getElementById("message").style.display = "block";
+  noBtn.style.display = "none";
+}
+</script>
+</body>
+</html>
